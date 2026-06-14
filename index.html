@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechR'paré - Réparation Téléphones & Accessoires</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <h1>TechR'paré</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#reservation">Réservation</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#shop">Boutique</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Section Accueil -->
+        <section id="accueil" class="hero">
+            <div class="hero-content">
+                <h2>Bienvenue chez TechR'paré</h2>
+                <p>Votre expert en réparation de téléphones et accessoires</p>
+                <button class="btn btn-primary" onclick="scrollToSection('reservation')">Réserver maintenant</button>
+            </div>
+        </section>
+
+        <!-- Section Services -->
+        <section id="services" class="services">
+            <div class="container">
+                <h2>Nos Services</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <img src="images/ecran.svg" alt="Réparation écran">
+                        <h3>Réparation d'Écran</h3>
+                        <p>Remplacement d'écran rapide et de qualité</p>
+                    </div>
+                    <div class="service-card">
+                        <img src="images/batterie.svg" alt="Batterie">
+                        <h3>Changement Batterie</h3>
+                        <p>Prolongez la vie de votre téléphone</p>
+                    </div>
+                    <div class="service-card">
+                        <img src="images/maintenance.svg" alt="Maintenance">
+                        <h3>Maintenance</h3>
+                        <p>Nettoyage et optimisation</p>
+                    </div>
+                    <div class="service-card">
+                        <img src="images/camera.svg" alt="Caméra">
+                        <h3>Réparation Caméra</h3>
+                        <p>Remplacement de module caméra</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Réservation -->
+        <section id="reservation" class="reservation">
+            <div class="container">
+                <h2>Réservez votre réparation</h2>
+                <form id="reservationForm" class="reservation-form">
+                    <div class="form-group">
+                        <label for="nom">Nom complet *</label>
+                        <input type="text" id="nom" name="nom" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telephone">Téléphone *</label>
+                        <input type="tel" id="telephone" name="telephone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modele">Modèle du téléphone *</label>
+                        <input type="text" id="modele" name="modele" placeholder="Ex: iPhone 13, Samsung Galaxy S21" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service requis *</label>
+                        <select id="service" name="service" required>
+                            <option value="">Sélectionnez un service</option>
+                            <option value="ecran">Réparation d'écran</option>
+                            <option value="batterie">Changement batterie</option>
+                            <option value="maintenance">Maintenance</option>
+                            <option value="camera">Réparation caméra</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Date préférée *</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="heure">Heure *</label>
+                        <input type="time" id="heure" name="heure" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description du problème</label>
+                        <textarea id="description" name="description" rows="4" placeholder="Décrivez le problème..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Confirmer la réservation</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Section Boutique -->
+        <section id="shop" class="shop">
+            <div class="container">
+                <h2>Nos Accessoires</h2>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-image">🎨</div>
+                        <h3>Coque iPhone</h3>
+                        <p class="price">14,99€</p>
+                        <p>Coque de protection résistante</p>
+                        <button class="btn btn-secondary" onclick="addToCart('Coque iPhone', 14.99)">Ajouter au panier</button>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">🎨</div>
+                        <h3>Coque Samsung</h3>
+                        <p class="price">12,99€</p>
+                        <p>Coque premium pour Samsung</p>
+                        <button class="btn btn-secondary" onclick="addToCart('Coque Samsung', 12.99)">Ajouter au panier</button>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">🎧</div>
+                        <h3>AirPods Pro</h3>
+                        <p class="price">249,99€</p>
+                        <p>Écouteurs sans fil premium</p>
+                        <button class="btn btn-secondary" onclick="addToCart('AirPods Pro', 249.99)">Ajouter au panier</button>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">🔋</div>
+                        <h3>Batterie Externe</h3>
+                        <p class="price">24,99€</p>
+                        <p>20000mAh - Charge rapide</p>
+                        <button class="btn btn-secondary" onclick="addToCart('Batterie Externe', 24.99)">Ajouter au panier</button>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">🔌</div>
+                        <h3>Câble USB-C</h3>
+                        <p class="price">9,99€</p>
+                        <p>Câble de charge 2m</p>
+                        <button class="btn btn-secondary" onclick="addToCart('Câble USB-C', 9.99)">Ajouter au panier</button>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">🛡️</div>
+                        <h3>Verre Trempé</h3>
+                        <p class="price">7,99€</p>
+                        <p>Protecteur d'écran premium</p>
+                        <button class="btn btn-secondary" onclick="addToCart('Verre Trempé', 7.99)">Ajouter au panier</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Contact -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2>Contactez-nous</h2>
+                <div class="contact-info">
+                    <div class="info-item">
+                        <h3>📍 Adresse</h3>
+                        <p>123 Rue de la Technologie<br>75000 Paris, France</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>📞 Téléphone</h3>
+                        <p>+33 (0)1 23 45 67 89</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>📧 Email</h3>
+                        <p>contact@techrepare.fr</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>🕐 Horaires</h3>
+                        <p>Lun-Ven: 9h-18h<br>Sam: 10h-17h<br>Dimanche: Fermé</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 TechR'paré - Tous droits réservés</p>
+            <p>Votre expert en réparation de téléphones</p>
+        </div>
+    </footer>
+
+    <!-- Panier -->
+    <div id="cart" class="cart">
+        <h3>Panier <span id="cartCount">0</span></h3>
+        <ul id="cartItems"></ul>
+        <div class="cart-total">
+            <strong>Total: <span id="cartTotal">0€</span></strong>
+        </div>
+        <button class="btn btn-primary" onclick="checkout()">Passer la commande</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
